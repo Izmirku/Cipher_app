@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>Cipher App</h2>
+    </header>
+
+    <main>
+        <h1>Text Encryption & Decryption</h1>
+        <p>Encrypt and decrypt text using different cipher algorithms.</p>
+        <div class="cipher-info">
+    <h3>About the Ciphers</h3>
+
+    <p><strong>Caesar:</strong> Shifts each letter by a fixed number of positions in the alphabet.</p>
+
+    <p><strong>Atbash:</strong> Replaces each letter with its opposite in the alphabet. A becomes Z, B becomes Y, and so on.</p>
+
+    <p><strong>ROT13:</strong> Shifts each letter 13 positions forward in the alphabet.</p>
+
+    <p><strong>Vigenère:</strong> Uses a keyword to apply different letter shifts throughout the message.</p>
+
+    <p><strong>Rail Fence:</strong> Rearranges letters by writing them in a zigzag pattern across several rows.</p>
+</div>
+
+        <form action="/process" method="POST">
+
+            <label for="text">Enter Text</label>
+            <textarea id="text" name="text" placeholder="Enter your message..." required></textarea>
+
+            <label for="algorithm">Select Algorithm</label>
+            <select id="algorithm" name="algorithm" required>
+                {% for item in algorithms %}
+                    <option value="{{ item.id }}">{{ item.label }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="mode">Select Operation</label>
+            <select id="mode" name="mode" required>
+                <option value="encrypt">Encrypt</option>
+                <option value="decrypt">Decrypt</option>
+            </select>
+
+            <label for="key">Enter Key</label>
+            <input type="text" id="key" name="key" placeholder="Enter key if required">
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+        {% if result is not none %}
+            <div class="result">
+                <h3>Result</h3>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+    </main>
+
+</body>
+</html>
