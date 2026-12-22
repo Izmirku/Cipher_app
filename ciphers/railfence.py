@@ -6,7 +6,7 @@ def encrypt(text, key):
         return text
 
     n = len(text)
-    matrix = [["*"] * n for _ in range(key)]
+    matrix = [[None] * n for _ in range(key)]
 
     row, d = 0, 1
     for col in range(n):
@@ -17,7 +17,7 @@ def encrypt(text, key):
             d = 1
         row += d
 
-    return "".join(ch for r in matrix for ch in r if ch != "*")
+    return "".join(ch for r in matrix for ch in r if ch is not None)
 
 
 def decrypt(cipher, key):
