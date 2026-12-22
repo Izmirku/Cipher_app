@@ -150,7 +150,7 @@ class TestVigenere(unittest.TestCase):
   
 
 class TestRailFence(unittest.TestCase):
-     def test_keeps_asterisks(self):
+    def test_keeps_asterisks(self):
         text = "a*b*cdef"
         encrypted = railfence.encrypt(text, 3)
         self.assertEqual(len(encrypted), len(text))
